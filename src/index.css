@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Multi-Portal Design System - Teal & Green Theme
+All colors MUST be HSL. Beautiful gradients and 3D effects.
+*/
+
+@layer base {
+  :root {
+    /* Light Theme - #c1dbb0 background with #2b6777 for text/buttons */
+    --background: 96 33% 78%;
+    --foreground: 195 48% 32%;
+
+    --card: 96 33% 83%;
+    --card-foreground: 195 48% 32%;
+
+    --popover: 96 33% 83%;
+    --popover-foreground: 195 48% 32%;
+
+    --primary: 195 48% 32%;
+    --primary-foreground: 96 33% 78%;
+
+    --secondary: 96 28% 70%;
+    --secondary-foreground: 195 48% 32%;
+
+    --muted: 96 25% 75%;
+    --muted-foreground: 195 30% 45%;
+
+    --accent: 96 30% 75%;
+    --accent-foreground: 195 48% 32%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 96 33% 78%;
+
+    --border: 96 25% 70%;
+    --input: 96 30% 75%;
+    --ring: 195 48% 32%;
+
+    --radius: 0.75rem;
+
+    /* Portal-specific colors */
+    --portal-individual: 195 65% 28%;
+    --portal-industry: 220 45% 35%;
+    --portal-landowner: 140 55% 40%;
+    --portal-government: 260 45% 35%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(195 48% 32%) 0%, hsl(195 45% 38%) 50%, hsl(195 48% 32%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(96 33% 78%) 0%, hsl(96 33% 83%) 50%, hsl(96 33% 78%) 100%);
+    --gradient-background: linear-gradient(135deg, hsl(96 33% 78%) 0%, hsl(96 30% 80%) 25%, hsl(96 28% 75%) 50%, hsl(96 30% 80%) 75%, hsl(96 33% 78%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(96 33% 83% / 0.95) 0%, hsl(96 28% 80% / 0.9) 100%);
+    
+    /* Shadows */
+    --shadow-elegant: 0 10px 30px -10px hsl(195 48% 32% / 0.3);
+    --shadow-glow: 0 0 40px hsl(96 33% 78% / 0.4);
+    --shadow-portal: 0 20px 60px -10px hsl(var(--primary) / 0.25);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-portal: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode - #c1dbb0 for text/buttons on dark background */
+    --background: 195 48% 12%;
+    --foreground: 96 33% 78%;
+
+    --card: 195 40% 15%;
+    --card-foreground: 96 33% 78%;
+
+    --popover: 195 40% 15%;
+    --popover-foreground: 96 33% 78%;
+
+    --primary: 96 33% 78%;
+    --primary-foreground: 195 48% 12%;
+
+    --secondary: 195 35% 25%;
+    --secondary-foreground: 96 33% 78%;
+
+    --muted: 195 30% 20%;
+    --muted-foreground: 96 28% 70%;
+
+    --accent: 195 35% 22%;
+    --accent-foreground: 96 33% 78%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 96 33% 78%;
+
+    --border: 195 30% 25%;
+    --input: 195 35% 22%;
+    --ring: 96 33% 78%;
+
+    /* Dark mode gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(96 33% 78%) 0%, hsl(96 30% 83%) 50%, hsl(96 33% 78%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(195 35% 25%) 0%, hsl(195 30% 30%) 50%, hsl(195 35% 25%) 100%);
+    --gradient-background: linear-gradient(135deg, hsl(195 48% 12%) 0%, hsl(195 40% 15%) 25%, hsl(195 45% 10%) 50%, hsl(195 40% 15%) 75%, hsl(195 48% 12%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(195 40% 15% / 0.95) 0%, hsl(195 35% 12% / 0.9) 100%);
+
+    --sidebar-background: 195 40% 15%;
+    --sidebar-foreground: 96 33% 78%;
+    --sidebar-primary: 96 33% 78%;
+    --sidebar-primary-foreground: 195 48% 12%;
+    --sidebar-accent: 195 35% 22%;
+    --sidebar-accent-foreground: 96 33% 78%;
+    --sidebar-border: 195 30% 25%;
+    --sidebar-ring: 96 33% 78%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: var(--gradient-background);
+    min-height: 100vh;
+  }
+
+  /* Portal floating orbs animation */
+  @keyframes floatingOrbs {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(20px, -30px) scale(1.1); }
+    50% { transform: translate(-15px, 20px) scale(0.9); }
+    75% { transform: translate(25px, 10px) scale(1.05); }
+  }
+
+  .portal-orbs::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(circle 200px at 20% 30%, hsl(var(--primary) / 0.1) 0%, transparent 70%),
+      radial-gradient(circle 150px at 80% 70%, hsl(var(--secondary) / 0.08) 0%, transparent 70%),
+      radial-gradient(circle 100px at 60% 20%, hsl(var(--accent) / 0.06) 0%, transparent 70%);
+    animation: floatingOrbs 20s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
